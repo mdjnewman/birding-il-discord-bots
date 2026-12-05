@@ -1,4 +1,5 @@
 FROM python:3.14.6-alpine3.24
+LABEL org.opencontainers.image.source=https://github.com/mdjnewman/birding-il-discord-bots
 
 WORKDIR /app
 
