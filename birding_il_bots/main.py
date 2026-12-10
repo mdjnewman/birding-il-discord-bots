@@ -13,17 +13,15 @@ logging.config.fileConfig(Path(source_dir / "logging.ini"))
 
 LOG = logging.getLogger(__name__)
 
-# Bot name -> module with a discord `client`. Modules are imported only when enabled:
-# rba_bot reads its eBird secret at import time.
+# Bot name -> module with a discord `client`.
 BOT_MODULES = {
     "agree": ".agree.agree_bot",
-    "rba": ".rare_bird_alerts.rba_bot",
 }
 
 # Comma-separated, e.g. ENABLED_BOTS=agree. Defaults to every bot.
 enabled_bots = [
     name.strip()
-    for name in os.getenv("ENABLED_BOTS", "rba,agree").split(",")
+    for name in os.getenv("ENABLED_BOTS", "agree").split(",")
     if name.strip()
 ]
 

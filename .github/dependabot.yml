@@ -9,7 +9,3 @@ updates:
     directory: "birding_il_bots/"
     schedule:
       interval: "weekly"
-  - package-ecosystem: "terraform"
-    directory: "deployment/"
-    schedule:
-      interval: "weekly"
