@@ -1,35 +1,18 @@
-eBird Rarities Bot & Birding Illinois Agree Bot
-===============================================
+Birding Illinois Agree Bot
+==========================
 
-Some Discord bots originally for the Birding Illinois server/guild.
+A Discord bot for the Birding Illinois server. It welcomes new members, handles them agreeing to the rules and sets their nickname.
 
-Kudos to [@oliverburrus](https://github.com/oliverburrus/) for initially writing these.
+Kudos to [@oliverburrus](https://github.com/oliverburrus/) for initially writing it.
 
-eBird Rarities Bot (alerts for eBird notable observations)
-----------------------------------------------------------
-
-The `eBird Rarities Bot` will attempt to post only to servers configured in [servers.py](birding_il_bots/rare_bird_alerts/servers.py).
-
-The eBird `Recent notable observations` API returns a lot of results that we don't really consider worth posting (e.g. high counts), so anything that matches the [exclude lists](./data/) is filtered out.
-
-Text in parenthesis is trimmed from the name before matching (e.g. `(hybrid)`).
-
-Shout out if you want to add a new server! Any `country`, `subnational1` (state), `subnational2` (county in the US) or `location` (e.g. hotspot) can be used, and exclude lists can be set per region.
-
-Messages look something like the following:
-
-<img width="592" height="390" alt="Screenshot of the message that the eBird Rarities Bot posts, showing that the message includes Species, Observer, Location, Date and a link the the eBird checklist" src="https://github.com/user-attachments/assets/48be654e-2e34-4932-8aac-8381d3a98034" />
-
-
-Birding IL Agree Bot
---------------------
-
-Handles users agreeing to the rules and sets their nickname. Birding IL server only.
+**Looking for the eBird Rarities Bot?** It used to live here. It's now Naturalist Observations, from [Naturalist-Bots/naturalist-bots](https://github.com/Naturalist-Bots/naturalist-bots), which any server can request access to or self-host.
 
 Development
 -----------
 
 ### Upgrading dependencies
+
+Use the same Python version as the [Dockerfile](Dockerfile):
 
 ```sh
 cd birding_il_bots/
@@ -39,22 +22,13 @@ pip-compile --upgrade
 
 ### Running locally
 
+The bot reads its token from `DISCORD_AGREE_BOT_TOKEN`, or from the secret `birding-il-agree-bot-token` in the Secret Manager project named by `SECRET_MANAGER_PROJECT`. Google Cloud credentials are needed either way. Use a test app's token: a second copy running on the real one handles every event twice.
+
 ```sh
-# Assuming you're a member and have a config with this name. To read some required secrets & RBA exclude list.
-gcloud config configurations activate birding-il
+export DISCORD_AGREE_BOT_TOKEN=...
 python -m birding_il_bots.main
-```
-
-### Pushing a new image
-
-No pipeline for this yet:
-
-```sh
-docker build -t us.gcr.io/birding-il/birding-il-bots:latest . && docker push us.gcr.io/birding-il/birding-il-bots:latest
 ```
 
 ### Deploying
 
-```sh
-gcloud compute ssh --zone "us-central1-a" --project "birding-il" --command="sudo systemctl restart cloudservice.service" birding-il-bot-compute
-```
+Every push to `main` publishes `ghcr.io/mdjnewman/birding-il-bots`. Nothing deploys automatically: the hosted bot runs a pinned image and is updated with the Deploy workflow in the private Naturalist Bots infra repo.

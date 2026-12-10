@@ -8,13 +8,15 @@ LOG = logging.getLogger(__name__)
 
 _client = secretmanager.SecretManagerServiceClient()
 
-# Project (ID or number) and version alias to read secrets from. The defaults are the
-# original birding-il project and its "current" alias.
-SECRET_MANAGER_PROJECT = os.getenv("SECRET_MANAGER_PROJECT", "397747986563")
-SECRET_VERSION = os.getenv("SECRET_VERSION", "current")
+# Project (ID or number, required) and version (or alias) to read secrets from.
+SECRET_MANAGER_PROJECT = os.getenv("SECRET_MANAGER_PROJECT")
+SECRET_VERSION = os.getenv("SECRET_VERSION", "latest")
 
 
 def get_current_version_of_text_secret(secret_name: str):
+
+    if not SECRET_MANAGER_PROJECT:
+        raise Exception("SECRET_MANAGER_PROJECT is not set")
 
     secret_path = f"projects/{SECRET_MANAGER_PROJECT}/secrets/{secret_name}/versions/{SECRET_VERSION}"
 
